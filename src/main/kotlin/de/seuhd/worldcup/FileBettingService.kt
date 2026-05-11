@@ -10,9 +10,11 @@ import java.io.File
 class FileBettingService(private val file: File) {
 
     fun placeBet(bet: Bet) {
-        val bets = readBets()
-        bets[bet.matchId] = bet
-        writeBets(bets.values)
+        synchronized(this) {
+            val bets = readBets()
+            bets[bet.matchId] = bet
+            writeBets(bets.values)
+        }
     }
 
     fun getBets(): List<Bet> = readBets().values.toList()

@@ -54,7 +54,9 @@ class FileBettingServiceTest {
 
     @Test
     fun `fresh service has no bets`() {
-        val service = FileBettingService(SHARED_BET_FILE)
+        val file = createTempFile("bets", ".txt").toFile()
+        val service = FileBettingService(file)
         assertEquals(0, service.getBets().size)
+        file.delete()
     }
 }

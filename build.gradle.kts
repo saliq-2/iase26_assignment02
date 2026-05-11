@@ -4,6 +4,10 @@ plugins {
     application
 }
 
+kotlin {
+    jvmToolchain(25)
+}
+
 group = "de.seuhd"
 version = "1.0-SNAPSHOT"
 
