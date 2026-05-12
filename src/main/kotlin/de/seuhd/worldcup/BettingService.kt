@@ -72,22 +72,49 @@ object BettingService {
         return BettingResult(correct, evaluated).also { cachedResult = it }
     }
 
-    /**
-     * Total bonus score across all stored bets:
-     *   - 3 points if the stored bet has both predicted scores set and they match the actual scores exactly.
-     *   - 1 point if the predicted outcome (home win, away win, draw) matches the actual outcome but the
-     *     exact scores do not (or no score prediction was provided).
-     *   - 0 points if the predicted outcome is wrong or the match has not been played.
-     */
-    fun evaluateBonus(matches: List<Match>): Int {
-        TODO("Implement bonus point evaluation")
+        /**
+         * Total bonus score across all stored bets:
+         *   - 3 points if the stored bet has both predicted scores set and, they match the actual scores exactly.
+         *   - 1 point if the predicted outcome (home win, away win, draw) matches the actual outcome but the
+         *     exact scores do not (or no score prediction was provided).
+         *   - 0 points if the predicted outcome is wrong or the match has not been played.
+         */
+        fun evaluateBonus(matches: List<Match>): Int {
+    //        TODO("Implement bonus point evaluation")
+            var points = 0
+            for (match in matches) {
+                val home = match.homeScore ?: continue
+                val away = match.awayScore ?: continue
+                val bet = bets[match.matchId] ?: continue
+
+                val predictedHomeScore = bet.predictedHomeScore
+                val predictedAwayScore = bet.predictedAwayScore
+
+                // Correct prediction
+                if (bet.prediction == Prediction.outcomeOf(home, away)) {
+                    // Exact prediction not found
+                    if(predictedHomeScore == null || predictedAwayScore == null){
+                        points++
+                    } else {
+                        // Correct vs incorrect exact prediction
+                        if(home == predictedHomeScore && away == predictedAwayScore) {
+                            points+=3
+                        } else {
+                            points++
+                        }
+                    }
+                }
+            }
+            return points
     }
 
     /**
      * Remove the bet for [matchId]. Does nothing if no bet exists for that match.
      */
     fun removeBet(matchId: Int) {
-        TODO("Implement removing a single bet by matchId")
+//        TODO("Implement removing a single bet by matchId")
+        bets.remove(matchId)
+        cachedResult = null
     }
 
     /**
@@ -95,7 +122,13 @@ object BettingService {
      * exists; throws [IllegalArgumentException] if no bet is found for that match.
      */
     fun changeBet(bet: Bet) {
-        TODO("Implement changing an existing bet")
+//        TODO("Implement changing an existing bet")
+        if(bet.matchId in bets.keys) {
+            placeBet(bet)
+            cachedResult = null
+        } else {
+            throw IllegalArgumentException("No bet found for the matchId: ${bet.matchId}")
+        }
     }
 
     /** Drop all stored bets. */
