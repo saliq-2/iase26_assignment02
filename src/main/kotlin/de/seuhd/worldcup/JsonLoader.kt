@@ -11,10 +11,7 @@ fun interface UrlFetcher {
     fun fetch(url: String): InputStream
 }
 
-/**
- * Loads the bundled tournament data from the classpath. The JSON lives under
- * `src/main/resources`, so this works from any working directory.
- */
+
 object JsonLoader {
 
     @OptIn(ExperimentalSerializationApi::class)
