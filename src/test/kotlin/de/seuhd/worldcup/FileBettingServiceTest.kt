@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 import org.junit.jupiter.api.MethodOrderer
 import org.junit.jupiter.api.TestMethodOrder
 
-/** Tests for [FileBettingService]. */
+
 @TestMethodOrder(MethodOrderer.Random::class)
 class FileBettingServiceTest {
 
@@ -28,7 +28,7 @@ class FileBettingServiceTest {
         thread1.join()
         thread2.join()
 
-        // Each thread placed 50 unique bets → 100 total expected.
+        
         assertEquals(100, service.getBets().size)
 
         file.delete()
